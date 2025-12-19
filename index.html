@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Release Info</title>
+</head>
+<body>
+<h1>Latest Library Release</h1>
+<p>Current Version: <span id="version">Loading...</span></p>
+<p>Artifact: <code id="artifact"></code></p>
+<hr>
+<p>To use this library in your project, add the following to your build.gradle:</p>
+<pre>implementation 'com.manylines:organization-library-demo:VERSION'</pre>
+
+<script>
+    // We will fetch the version from a JSON file that our workflow updates
+    fetch('./release.json')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('version').innerText = data.version;
+            document.getElementById('artifact').innerText = data.artifact;
+        });
+</script>
+</body>
+</html>

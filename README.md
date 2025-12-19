@@ -1,0 +1,1 @@
+# Publicly stored releases of java-library-demo library

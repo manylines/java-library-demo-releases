@@ -18,8 +18,8 @@ jobs:
       - name: Update release.json
         run: |
           # Extract data from the payload sent by the private repo
-          VERSION="${{ github.event.client-payload.version }}"
-          ARTIFACT="${{ github.event.client-payload.artifact }}"
+          VERSION="${{ github.event.client_payload.version }}"
+          ARTIFACT="${{ github.event.client_payload.artifact }}"
           
           # Create/Update a JSON file that index.html reads
           echo "{\"version\": \"$VERSION\", \"artifact\": \"$ARTIFACT\", \"updated_at\": \"$(date)\"}" > release.json
@@ -33,21 +33,21 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          # Use the version sent from the private repo as the tag
-          tag_name: v${{ github.event.client-payload.version }}
-          name: Release v${{ github.event.client-payload.version }}
+          # Access the version sent from the private repo as the tag
+          tag_name: v${{ github.event.client_payload.version }}
+          name: Release v${{ github.event.client_payload.version }}
           body: |
             ## New Library Release
             
             A new version of the library has been published to the private organization registry.
             
             **Coordinates:**
-            `${{ github.event.client-payload.artifact }}:${{ github.event.client-payload.version }}`
+            `${{ github.event.client_payload.artifact }}:${{ github.event.client_payload.version }}`
             
             **How to use:**
             Add this to your `build.gradle`:
             ```groovy
-            implementation '${{ github.event.client-payload.artifact }}:${{ github.event.client-payload.version }}'
+            implementation '${{ github.event.client_payload.artifact }}:${{ github.event.client_payload.version }}'
             ```
           draft: false
           prerelease: false

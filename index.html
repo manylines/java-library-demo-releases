@@ -9,7 +9,7 @@
 <p>Artifact: <code id="artifact"></code></p>
 <hr>
 <p>To use this library in your project, add the following to your build.gradle:</p>
-<pre id="code-snippet">Loading...</pre>
+<pre id="gradle-snippet">Loading...</pre>
 
 <script>
     // We will fetch the version from a JSON file that our workflow updates
@@ -18,7 +18,7 @@
         .then(data => {
             document.getElementById('version').innerText = data.version;
             document.getElementById('artifact').innerText = data.artifact;
-            document.getElementById('code-snippet').innerText = "implementation '" + data.artifact + "'"
+            document.getElementById('gradle-snippet').innerText = "implementation '" + data.artifact + "'";
         });
 </script>
 </body>

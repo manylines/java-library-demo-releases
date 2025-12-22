@@ -2,14 +2,14 @@ name: Update Public Release Info
 
 on:
   repository_dispatch:
-    # This must match the 'event-type' you defined in the private repo's workflow
+    # This must match the 'event-type' we defined in the private repo's workflow
     types: [new-library-release]
 
 jobs:
   update-webpage:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # Needed to push changes back to the repo
+      contents: write # Needed for pushing changes back to the repo
 
     steps:
       - name: Checkout Public Repo
@@ -24,13 +24,33 @@ jobs:
           # Create/Update a JSON file that index.html reads
           echo "{\"version\": \"$VERSION\", \"artifact\": \"$ARTIFACT\", \"updated_at\": \"$(date)\"}" > release.json
           
-          echo "Prepared update for version $VERSION"
-
-      - name: Commit and Push
-        run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add release.json
-          # Only commit if there are changes to avoid workflow errors
-          git commit -m "Update public release info to ${{ github.event.client-payload.version }}" || exit 0
+          git commit -m "Update metadata for version $VERSION" || echo "No changes"
           git push
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          # Use the version sent from the private repo as the tag
+          tag_name: v${{ github.event.client-payload.version }}
+          name: Release v${{ github.event.client-payload.version }}
+          body: |
+            ## New Library Release
+            
+            A new version of the library has been published to the private organization registry.
+            
+            **Coordinates:**
+            `${{ github.event.client-payload.artifact }}:${{ github.event.client-payload.version }}`
+            
+            **How to use:**
+            Add this to your `build.gradle`:
+            ```groovy
+            implementation '${{ github.event.client-payload.artifact }}:${{ github.event.client-payload.version }}'
+            ```
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+

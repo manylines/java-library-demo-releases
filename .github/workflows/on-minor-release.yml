@@ -42,12 +42,12 @@ jobs:
             A new version of the library has been published to the private organization registry.
             
             **Coordinates:**
-            `${{ github.event.client_payload.artifact }}:${{ github.event.client_payload.version }}`
+            `${{ github.event.client_payload.artifact }}`
             
             **How to use:**
             Add this to your `build.gradle`:
             ```groovy
-            implementation '${{ github.event.client_payload.artifact }}:${{ github.event.client_payload.version }}'
+            implementation '${{ github.event.client_payload.artifact }}'
             ```
           draft: false
           prerelease: false

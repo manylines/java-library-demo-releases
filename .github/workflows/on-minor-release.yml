@@ -21,12 +21,12 @@ jobs:
           VERSION="${{ github.event.client_payload.version }}"
           ARTIFACT="${{ github.event.client_payload.artifact }}"
           
-          # Create/Update a JSON file that index.html reads
-          echo "{\"version\": \"$VERSION\", \"artifact\": \"$ARTIFACT\", \"updated_at\": \"$(date)\"}" > release.json
-          
           # Generate standard GitHub archive links
           ZIP_URL="https://github.com/${{ github.repository }}/archive/refs/tags/v${VERSION}.zip"
           TAR_URL="https://github.com/${{ github.repository }}/archive/refs/tags/v${VERSION}.tar.gz"
+          
+          # Create/Update a JSON file that index.html reads
+          echo "{\"version\": \"$VERSION\", \"artifact\": \"$ARTIFACT\", \"zip_url\": \"$ZIP_URL\", \"tar_url\": \"$TAR_URL\", \"updated_at\": \"$(date)\"}" > release.json
           
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

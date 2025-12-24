@@ -7,6 +7,12 @@
 <h1>Latest Library Release</h1>
 <p>Current Version: <span id="version">Loading...</span></p>
 <p>Artifact: <code id="artifact"></code></p>
+
+<p><strong>Download Archives:</strong>
+    <a id="zip-link" href="#">ZIP</a>
+    <a id="tar-link" href="#">TAR</a>
+</p>
+
 <hr>
 <p>To use this library in your project, add the following to your build.gradle:</p>
 <pre id="gradle-snippet">Loading...</pre>
@@ -19,7 +25,11 @@
             document.getElementById('version').innerText = data.version;
             document.getElementById('artifact').innerText = data.artifact;
             document.getElementById('gradle-snippet').innerText = "implementation '" + data.artifact + "'";
-        });
+
+            document.getElementById('zip-link').href = data.zip_url;
+            document.getElementById('tar-link').href = data.tar_url;
+        })
+        .catch(err => console.error("Error loading release info: ", err));
 </script>
 </body>
 </html>

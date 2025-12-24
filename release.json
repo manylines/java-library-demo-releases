@@ -1,7 +1,7 @@
 {
-  "version": "test",
-  "artifact": "com.manylines:organization-library-demo:test",
-  "zip_url": "https://github.com/manylines/java-library-demo-releases/archive/refs/tags/vtest.zip",
-  "tar_url": "https://github.com/manylines/java-library-demo-releases/archive/refs/tags/vtest.tar.gz",
-  "updated_at": "Wed Dec 24 13:35:53 UTC 2025"
+  "version": "0.1.16",
+  "artifact": "com.manylines:organization-library-demo:0.1.16",
+  "zip_url": "https://github.com/manylines/java-library-demo-releases/archive/refs/tags/v0.1.16.zip",
+  "tar_url": "https://github.com/manylines/java-library-demo-releases/archive/refs/tags/v0.1.16.tar.gz",
+  "updated_at": "Wed Dec 24 13:45:56 UTC 2025"
 }

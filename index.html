@@ -26,8 +26,8 @@
             document.getElementById('artifact').innerText = data.artifact;
             document.getElementById('gradle-snippet').innerText = "implementation '" + data.artifact + "'";
 
-            document.getElementById('zip-link').href = data.zip_url;
-            document.getElementById('tar-link').href = data.tar_url;
+            if (data.zip_url) document.getElementById('zip-link').href = data.zip_url;
+            if (data.tar_url) document.getElementById('tar-link').href = data.tar_url;
         })
         .catch(err => console.error("Error loading release info: ", err));
 </script>

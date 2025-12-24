@@ -20,14 +20,15 @@ jobs:
           # Extract data from the payload sent by the private repo
           VERSION="${{ github.event.client_payload.version }}"
           ARTIFACT="${{ github.event.client_payload.artifact }}"
+          REPO="${{ github.repository }}"
           
           # Generate standard GitHub archive links
-          ZIP_URL="https://github.com/${{ github.repository }}/archive/refs/tags/v${VERSION}.zip"
-          TAR_URL="https://github.com/${{ github.repository }}/archive/refs/tags/v${VERSION}.tar.gz"
+          ZIP="https://github.com/$REPO/archive/refs/tags/v$VERSION.zip"
+          TAR="https://github.com/$REPO/archive/refs/tags/v$VERSION.tar.gz"
           
           # Create/Update a JSON file that index.html reads
-          echo "{\"version\": \"$VERSION\", \"artifact\": \"$ARTIFACT\", \"zip_url\": \"$ZIP_URL\", \"tar_url\": \"$TAR_URL\", \"updated_at\": \"$(date)\"}" > release.json
-          
+          echo "{\"version\":\"$VERSION\",\"artifact\":\"$ARTIFACT\",\"zip_url\":\"$ZIP\",\"tar_url\":\"$TAR\",\"updated_at\":\"$(date)\"}" > release.json
+    
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add release.json

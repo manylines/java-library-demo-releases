@@ -9,8 +9,8 @@
 <p>Artifact: <code id="artifact"></code></p>
 
 <p><strong>Download Archives:</strong>
-    <a id="zip-link" href="#">ZIP</a>
-    <a id="tar-link" href="#">TAR</a>
+    <a id="zip-link" href="#">Loading...</a> |
+    <a id="tar-link" href="#">Loading...</a>
 </p>
 
 <hr>
@@ -19,15 +19,26 @@
 
 <script>
     // We will fetch the version from a JSON file that our workflow updates
-    fetch('./release.json')
+    fetch('./release.json?t=' + Date.now()) // Added timestamp to prevent browser caching
         .then(response => response.json())
         .then(data => {
             document.getElementById('version').innerText = data.version;
             document.getElementById('artifact').innerText = data.artifact;
             document.getElementById('gradle-snippet').innerText = "implementation '" + data.artifact + "'";
 
-            if (data.zip_url) document.getElementById('zip-link').href = data.zip_url;
-            if (data.tar_url) document.getElementById('tar-link').href = data.tar_url;
+            // Build the full filenames for the link text
+            const zipName = "source-code-v" + data.version + ".zip";
+            const tarName = "source-code-v" + data.version + ".tar.gz";
+
+            // Update ZIP link
+            const zipElement = document.getElementById('zip-link');
+            zipElement.href = data.zip_url;
+            zipElement.innerText = zipName;
+
+            // Update TAR link
+            const tarElement = document.getElementById('tar-link');
+            tarElement.href = data.tar_url;
+            tarElement.innerText = tarName;
         })
         .catch(err => console.error("Error loading release info: ", err));
 </script>
